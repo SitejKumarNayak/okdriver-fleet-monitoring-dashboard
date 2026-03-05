@@ -1,0 +1,111 @@
+.stack {
+    position: fixed;
+    bottom: 1.5rem;
+    right: 1.5rem;
+    z-index: 9998;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    max-width: 340px;
+    width: 100%;
+}
+
+.toast {
+    background: linear-gradient(135deg, #1a1200 0%, #2a1c00 100%);
+    border: 1px solid #ffd740;
+    border-radius: 10px;
+    padding: 0.85rem 1rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+    box-shadow: 0 0 20px rgba(255, 215, 64, 0.25), 0 4px 20px rgba(0, 0, 0, 0.4);
+    animation: toastIn 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+@keyframes toastIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.icon {
+    font-size: 1.4rem;
+    flex-shrink: 0;
+    line-height: 1;
+}
+
+.body {
+    flex: 1;
+    min-width: 0;
+}
+
+.title {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: #ffd740;
+    text-transform: uppercase;
+    margin-bottom: 0.2rem;
+}
+
+.message {
+    font-size: 0.78rem;
+    color: #fff;
+    line-height: 1.3;
+}
+
+.score {
+    font-size: 0.72rem;
+    color: rgba(255, 255, 255, 0.6);
+    margin-top: 0.2rem;
+}
+
+.score strong {
+    color: #ffd740;
+}
+
+.dismiss {
+    background: rgba(255, 255, 255, 0.08);
+    border: none;
+    color: rgba(255, 255, 255, 0.5);
+    cursor: pointer;
+    font-size: 0.7rem;
+    padding: 0.2rem 0.45rem;
+    border-radius: 5px;
+    flex-shrink: 0;
+    align-self: flex-start;
+    transition: background 0.2s;
+}
+
+.dismiss:hover {
+    background: rgba(255, 255, 255, 0.15);
+    color: #fff;
+}
+
+.progress {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 2px;
+    background: #ffd740;
+    animation: drain 5s linear forwards;
+    width: 100%;
+}
+
+@keyframes drain {
+    from {
+        width: 100%;
+    }
+
+    to {
+        width: 0%;
+    }
+}

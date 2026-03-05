@@ -1,0 +1,198 @@
+.sidebar {
+    width: 220px;
+    flex-shrink: 0;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    padding: 1.25rem 0;
+    height: 100vh;
+    position: sticky;
+    top: 0;
+}
+
+.brand {
+    padding: 0 1.25rem 1.25rem;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 1rem;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.logoIcon {
+    font-size: 1.4rem;
+}
+
+.logoText {
+    font-size: 1.2rem;
+    font-weight: 400;
+    color: var(--text-muted);
+}
+
+.logoBold {
+    font-weight: 800;
+    color: var(--accent);
+}
+
+.tagline {
+    font-size: 0.65rem;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-top: 0.15rem;
+    padding-left: 1.9rem;
+}
+
+.connStatus {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem 1.25rem;
+    margin: 0 0.75rem 1rem;
+    border-radius: 8px;
+    font-size: 0.72rem;
+    font-weight: 500;
+}
+
+.connected {
+    background: rgba(0, 230, 118, 0.1);
+    color: #00e676;
+    border: 1px solid rgba(0, 230, 118, 0.2);
+}
+
+.disconnected {
+    background: rgba(255, 215, 64, 0.08);
+    color: #ffd740;
+    border: 1px solid rgba(255, 215, 64, 0.2);
+}
+
+.connDot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.connected .connDot {
+    background: #00e676;
+    box-shadow: 0 0 6px #00e676;
+    animation: pulseDot 1.5s ease-in-out infinite;
+}
+
+.disconnected .connDot {
+    background: #ffd740;
+}
+
+@keyframes pulseDot {
+
+    0%,
+    100% {
+        box-shadow: 0 0 4px #00e676;
+    }
+
+    50% {
+        box-shadow: 0 0 10px #00e676;
+    }
+}
+
+.nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    padding: 0 0.75rem;
+    flex: 1;
+}
+
+.navItem {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.65rem 0.75rem;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.15s;
+    position: relative;
+    color: var(--text-dim);
+}
+
+.navItem:hover {
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text-muted);
+}
+
+.navActive {
+    background: rgba(0, 229, 255, 0.08) !important;
+    color: var(--accent) !important;
+    border: 1px solid rgba(0, 229, 255, 0.15);
+}
+
+.navIcon {
+    font-size: 1rem;
+    flex-shrink: 0;
+}
+
+.navLabel {
+    font-size: 0.82rem;
+    font-weight: 500;
+}
+
+.activePill {
+    position: absolute;
+    right: 12px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+}
+
+.footer {
+    padding: 1rem 1.25rem 0;
+    border-top: 1px solid var(--border);
+    margin-top: auto;
+}
+
+.version {
+    font-size: 0.65rem;
+    color: var(--text-dim);
+}
+
+@media (max-width: 768px) {
+    .sidebar {
+        width: 64px;
+    }
+
+    .logoText,
+    .tagline,
+    .navLabel,
+    .connStatus span:last-child,
+    .footer {
+        display: none;
+    }
+
+    .connStatus {
+        justify-content: center;
+        padding: 0.4rem;
+        margin: 0 0.25rem 1rem;
+    }
+
+    .brand {
+        padding: 0 0.5rem 1rem;
+    }
+
+    .logo {
+        justify-content: center;
+    }
+
+    .navItem {
+        justify-content: center;
+        padding: 0.65rem 0.5rem;
+    }
+
+    .activePill {
+        display: none;
+    }
+}
